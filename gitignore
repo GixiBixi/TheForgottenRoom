@@ -1,0 +1,30 @@
+# --- Unreal Engine: pliki generowane (nie wrzucamy) ---
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+
+# --- Pobrane z Fab (licencja zwykle zabrania publikowania; kazdy pobiera sam) ---
+Content/Fab/
+Content/Megascans/
+Content/MSPresets/
+
+# --- Mapa budowana skryptem build_room.py ---
+Content/Maps/
+
+# --- Systemowe ---
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
