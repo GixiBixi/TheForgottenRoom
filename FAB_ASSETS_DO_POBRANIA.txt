@@ -1,0 +1,62 @@
+THE FORGOTTEN ROOM - LISTA DARMOWYCH MODELI Z FAB DO POBRANIA
+=================================================================
+
+Skrypt build_room.py szuka modeli w folderze /Game/Fab po fragmencie nazwy.
+Wszystkie pozycje sa DARMOWE. Jesli jakiegos modelu zabraknie, skrypt wstawi
+zapasowy szescian i napisze ostrzezenie w Output Log (filtr: ForgottenRoom),
+ale pokoj bedzie wygladal gorzej.
+
+JAK POBRAC (dla kazdej pozycji)
+-------------------------------
+1. W Unreal Editor otworz Fab (przycisk "Fab" w Content Browser) albo fab.com.
+2. Wyszukaj nazwe z listy nizej, wejdz na strone modelu.
+3. Kliknij "Dodaj do projektu" (Add to Project) i wybierz ten projekt.
+4. Model pojawi sie w Content/Fab/... (nie zmieniaj nazw folderow).
+5. Po pobraniu wszystkiego: Narzedzia > Wykonaj skrypt Python > build_room.py.
+
+MODELE 3D (15)
+--------------
+ #  Nazwa na Fab                                   Do czego sluzy               Fragment sciezki, ktory szuka skrypt
+ 1  Coffee Table                                   biurko                       coffee_table
+ 2  Candle Stick (FBX)                             swieca na biurku             candle
+ 3  Old Rusty Key                                  klucz na biurku              key
+ 4  Leather Book                                   ksiazka na biurku            leather_book
+ 5  Ancient Bird Carpet                            dywan                        carpet
+ 6  Antique Globe                                  globus                       globe
+ 7  Wooden Bookcases with Books                    regal                        bookcase
+ 8  Old Locker                                     szafa                        locker
+ 9  Classic Wooden Console Table                   stolik pod globus            console
+10  Train Toy Cartoon                              zabawka na stoliku           train
+11  Old Vintage Wall Clock (Low-poly, PBR)         zegar na scianie             clock
+12  Painting - Digital Art - "Blind Ambition"      obraz na tylnej scianie      painting
+13  Picture Frame (Tomato)                         obraz na lewej scianie       tomato
+14  Wooden Picture Frames                          ramki na podlodze            picture_frames
+15  Rustic Pendant Lamp                            lampa pod sufitem            pendant
+
+OPCJONALNIE (nie jest uzywany, odkad drzwi sa wylaczone w skrypcie):
+16  Wooden Door                                    drzwi (DOOR_ENABLED = False) door
+
+TEKSTURY / MATERIALY (3, Megascans)
+-----------------------------------
+ - Old Concrete          podloga i sufit
+ - Damaged Plaster Wall  sciany
+ - Old Planks            tekstura regalu (skrypt szuka materialu "tk5magvl")
+Tez "Dodaj do projektu". Jesli ich zabraknie, skrypt uzyje zwyklych kolorow.
+
+WAZNE
+-----
+ - Nie dodawaj do projektu innych modeli, w ktorych sciezce wystepuja slowa:
+   key, clock, candle, door, train, globe, console, locker, carpet, painting,
+   tomato, pendant, bookcase. Skrypt bierze PIERWSZY pasujacy model i moze
+   wybrac nie ten, co trzeba.
+ - Ksiazka: model "Leather Book" (pojedyncza). Stary zestaw "Leather Books"
+   skrypt pomija.
+ - Pobrane pliki z Fab NIE sa w repozytorium GitHub (licencja Fab zwykle zabrania
+   ich publikowania). Kazdy musi je pobrac sam z wlasnego konta Epic Games.
+
+DODATKOWO (Blueprinty, wchodza do repozytorium)
+-----------------------------------------------
+ - Content/Blueprints/BP_Letter  i  WBP_Note  (list z tekstem po wcisnieciu E)
+ - zmieniony BP_FirstPersonCharacter (klawisz E)
+ Jesli ich nie ma, uruchom make_letter_blueprints.py (tworzy puste pliki) i dodaj
+ logike wg instrukcji; bez nich na biurku bedzie zwykly napis zamiast listu.
